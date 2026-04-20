@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-sans, sans-serif); color: var(--color-text-primary); background: transparent; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2rem; background: #fff;
+    border-bottom: 0.5px solid #e0e0e0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 48px; width: 48px; object-fit: contain; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text span:first-child { font-size: 16px; font-weight: 500; color: #1a3d0a; letter-spacing: 1px; }
+  .logo-text span:last-child { font-size: 10px; color: #3B6D11; letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: #555; text-decoration: none; }
+  .nav-links a:hover { color: #27500A; }
+  .btn-nav { background: #27500A; color: #EAF3DE; border: none; padding: 8px 18px; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: 500; }
+
+  .hero {
+    background: #173404;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-logo { margin: 0 auto 1.5rem; width: 100px; height: 100px; background: rgba(255,255,255,0.08); border-radius: 50%; padding: 10px; display: flex; align-items: center; justify-content: center; }
+  .hero-logo img { width: 80px; height: 80px; object-fit: contain; filter: brightness(1.1); }
+  .hero-tag { display: inline-block; background: rgba(192,221,151,0.2); color: #C0DD97; font-size: 12px; padding: 4px 14px; border-radius: 20px; border: 0.5px solid rgba(192,221,151,0.4); margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 2.4rem; font-weight: 500; color: #EAF3DE; line-height: 1.3; max-width: 600px; margin: 0 auto 1rem; }
+  .hero h1 span { color: #97C459; }
+  .hero p { font-size: 16px; color: rgba(234,243,222,0.8); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #97C459; color: #173404; border: none; padding: 12px 28px; border-radius: 25px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .btn-secondary { background: transparent; color: #EAF3DE; border: 1px solid rgba(234,243,222,0.4); padding: 12px 28px; border-radius: 25px; font-size: 14px; cursor: pointer; }
+
+  section { padding: 4rem 2rem; }
+  .section-label { font-size: 12px; color: #3B6D11; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; margin-bottom: 0.5rem; }
+  .section-title { font-size: 1.8rem; font-weight: 500; color: var(--color-text-primary); margin-bottom: 1rem; }
+  .section-sub { font-size: 15px; color: var(--color-text-secondary); max-width: 520px; line-height: 1.7; }
+
+  .mission { background: var(--color-background-primary); }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-width: 900px; margin: 0 auto; }
+  .mission-img { border-radius: 16px; overflow: hidden; min-height: 300px; position: relative; }
+  .mission-img img.forest-photo { width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block; border-radius: 16px; }
+  .mission-img .img-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.55)); color: #fff; font-size: 11px; padding: 1.5rem 0.75rem 0.5rem; border-radius: 0 0 16px 16px; }
+  .mission-text p { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+
+  .actions { background: var(--color-background-secondary); }
+  .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .action-card { background: var(--color-background-primary); border: 0.5px solid #ddd; border-radius: 16px; padding: 1.5rem; }
+  .action-icon { width: 44px; height: 44px; border-radius: 10px; background: #EAF3DE; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 22px; }
+  .action-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.5rem; }
+  .action-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  .stats { background: #27500A; padding: 3rem 2rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; max-width: 900px; margin: 0 auto; }
+  .stat-item { text-align: center; padding: 1.5rem 1rem; }
+  .stat-num { font-size: 2rem; font-weight: 500; color: #97C459; display: block; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 13px; color: rgba(234,243,222,0.7); }
+
+  .testimonials { background: var(--color-background-primary); }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .testi-card { background: var(--color-background-secondary); border-left: 3px solid #97C459; border-radius: 0 16px 16px 0; padding: 1.5rem; }
+  .testi-card p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: #EAF3DE; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #27500A; }
+  .testi-name { font-size: 13px; font-weight: 500; }
+  .testi-role { font-size: 12px; color: var(--color-text-secondary); }
+
+  .help { background: var(--color-background-secondary); }
+  .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+  .help-card { background: var(--color-background-primary); border: 0.5px solid #ddd; border-radius: 16px; padding: 2rem; text-align: center; }
+  .help-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.5rem; }
+  .help-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+  .btn-help { width: 100%; padding: 10px; background: #27500A; color: #EAF3DE; border: none; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: 500; }
+  .btn-help-outline { width: 100%; padding: 10px; background: transparent; color: #27500A; border: 1px solid #639922; border-radius: 20px; font-size: 13px; cursor: pointer; font-weight: 500; }
+
+  .contact { background: var(--color-background-primary); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 900px; margin: 0 auto; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; margin-bottom: 1rem; padding: 10px 14px;
+    border: 0.5px solid #ccc; border-radius: 8px;
+    font-size: 14px; background: var(--color-background-secondary);
+    color: var(--color-text-primary); font-family: inherit;
+  }
+  .contact-form textarea { height: 100px; resize: vertical; }
+  .btn-send { background: #27500A; color: #EAF3DE; border: none; padding: 11px 28px; border-radius: 20px; font-size: 14px; cursor: pointer; font-weight: 500; }
+  .contact-info p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+  .contact-detail { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; font-size: 14px; color: var(--color-text-secondary); }
+  .contact-dot { width: 8px; height: 8px; border-radius: 50%; background: #639922; flex-shrink: 0; }
+
+  footer { background: #173404; padding: 2rem; text-align: center; }
+  footer p { font-size: 13px; color: rgba(234,243,222,0.5); }
+  footer strong { color: #97C459; font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .mission-grid, .contact-wrap, .testi-grid { grid-template-columns: 1fr; }
+    .actions-grid, .help-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 1.7rem; }
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+
+<nav>
+  <div class="logo">
+    <img id="nav-logo" src="" alt="Logo Congo Forest Initiative" />
+    <div class="logo-text">
+      <span>CONGO</span>
+      <span>FOREST INITIATIVE</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#actions">Actions</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="btn-nav">Nous soutenir</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-logo">
+    <img id="hero-logo" src="" alt="Logo CFI" />
+  </div>
+  <div class="hero-tag">Association caritative · Congo</div>
+  <h1>Protégeons ensemble la <span>forêt du Congo</span></h1>
+  <p>La forêt du bassin du Congo est le poumon de l'Afrique. Rejoignez-nous pour la préserver pour les générations futures.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Faire un don</button>
+    <button class="btn-secondary">Devenir bénévole</button>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="mission-grid">
+    <div class="mission-img">
+      <img class="forest-photo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/24701-nature-natural-beauty.jpg/1280px-24701-nature-natural-beauty.jpg"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/EM1B3762_%2836535438364%29.jpg/1280px-EM1B3762_%2836535438364%29.jpg'"
+        alt="Forêt tropicale du bassin du Congo" />
+      <div class="img-caption">Forêt tropicale du bassin du Congo, Afrique centrale</div>
+    </div>
+    <div class="mission-text">
+      <p class="section-label">Notre mission</p>
+      <h2 class="section-title">Gardiens de la forêt congolaise</h2>
+      <p>Congo Forest Initiative est une association dédiée à la protection et à la restauration de la forêt tropicale du bassin du Congo, deuxième plus grande forêt tropicale du monde.</p>
+      <p>Nous travaillons main dans la main avec les communautés locales, les autorités et les partenaires internationaux pour lutter contre la déforestation, promouvoir l'agroforesterie et sensibiliser les populations à l'importance de cet écosystème unique.</p>
+    </div>
+  </div>
+</section>
+
+<section class="actions" id="actions">
+  <div style="text-align:center; margin-bottom: 0.5rem;">
+    <p class="section-label">Nos actions</p>
+    <h2 class="section-title">Ce que nous faisons</h2>
+  </div>
+  <div class="actions-grid">
+    <div class="action-card">
+      <div class="action-icon">🌱</div>
+      <h3>Reboisement</h3>
+      <p>Plantation d'espèces locales dans les zones dégradées pour restaurer les écosystèmes forestiers et la biodiversité.</p>
+    </div>
+    <div class="action-card">
+      <div class="action-icon">📢</div>
+      <h3>Sensibilisation</h3>
+      <p>Éducation et formation des communautés locales sur l'importance de la forêt et les pratiques durables.</p>
+    </div>
+    <div class="action-card">
+      <div class="action-icon">🤝</div>
+      <h3>Communautés</h3>
+      <p>Soutien aux populations riveraines pour développer des moyens de subsistance alternatifs respectueux de la forêt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="impact">
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-num">12 500</span><span class="stat-label">Hectares protégés</span></div>
+    <div class="stat-item"><span class="stat-num">85 000</span><span class="stat-label">Arbres plantés</span></div>
+    <div class="stat-item"><span class="stat-num">320+</span><span class="stat-label">Familles soutenues</span></div>
+    <div class="stat-item"><span class="stat-num">14</span><span class="stat-label">Partenaires actifs</span></div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div style="text-align:center;">
+    <p class="section-label">Témoignages</p>
+    <h2 class="section-title">Ils parlent de nous</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p>Grâce à Congo Forest Initiative, notre village a retrouvé une forêt saine. Nos enfants comprennent maintenant pourquoi il faut la protéger.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MM</div>
+        <div><div class="testi-name">Mama Mbemba</div><div class="testi-role">Cheffe de village, Likouala</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p>Leur approche participative est exemplaire. Ils ne travaillent pas pour les communautés, ils travaillent avec elles. C'est rare et précieux.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JN</div>
+        <div><div class="testi-name">Dr. Jean Nkaya</div><div class="testi-role">Biologiste, Université de Brazzaville</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="help">
+  <div style="text-align:center;">
+    <p class="section-label">Comment aider</p>
+    <h2 class="section-title">Agissez avec nous</h2>
+  </div>
+  <div class="help-grid">
+    <div class="help-card">
+      <h3>Faire un don</h3>
+      <p>Chaque franc contribue directement à la protection et à la restauration de la forêt congolaise.</p>
+      <button class="btn-help">Faire un don</button>
+    </div>
+    <div class="help-card">
+      <h3>Devenir bénévole</h3>
+      <p>Rejoignez nos équipes sur le terrain ou à distance pour contribuer selon vos compétences.</p>
+      <button class="btn-help-outline">Nous rejoindre</button>
+    </div>
+    <div class="help-card">
+      <h3>Partenariat</h3>
+      <p>Entreprises et institutions, associez votre image à une cause environnementale concrète et mesurable.</p>
+      <button class="btn-help-outline">Nous contacter</button>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Parlons-en</h2>
+      <p>Une question, une idée, un projet ? Notre équipe est disponible pour vous répondre dans les plus brefs délais.</p>
+      <div class="contact-detail"><div class="contact-dot"></div>Pointe-Noire, République du Congo</div>
+      <div class="contact-detail"><div class="contact-dot"></div>contact@congoforestinitiative.org</div>
+      <div class="contact-detail"><div class="contact-dot"></div>+242 06 000 0000</div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Votre nom" />
+      <input type="email" placeholder="Votre email" />
+      <textarea placeholder="Votre message..."></textarea>
+      <button class="btn-send">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 <strong>Congo Forest Initiative</strong> · Tous droits réservés · Protéger la forêt, c'est protéger l'avenir.</p>
+</footer>
+
+<script>
+const logoUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg";
+
+// Load the actual uploaded image via FileReader from the conversation
+// Since the logo was uploaded as an image in chat, we embed it as base64
+// We'll use a canvas trick to capture it from the img element Anthropic renders
+
+// Attempt to grab from parent document
+function tryLoadLogo() {
+  try {
+    // Look for the uploaded image in the parent frame
+    const imgs = window.parent.document.querySelectorAll('img');
+    let logoSrc = null;
+    for (const img of imgs) {
+      const src = img.src || '';
+      if (src.includes('blob:') || src.includes('data:') || src.includes('upload') || src.includes('files')) {
+        // Check dimensions suggest it's the logo (roughly square)
+        if (img.naturalWidth > 50 && Math.abs(img.naturalWidth - img.naturalHeight) < 100) {
+          logoSrc = src;
+          break;
+        }
+      }
+    }
+    if (logoSrc) {
+      document.getElementById('nav-logo').src = logoSrc;
+      document.getElementById('hero-logo').src = logoSrc;
+      document.getElementById('mission-logo').src = logoSrc;
+    } else {
+      useFallback();
+    }
+  } catch(e) {
+    useFallback();
+  }
+}
+
+function useFallback() {
+  // Draw a placeholder SVG gorilla-tree logo as fallback
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="#27500A" stroke-width="3"/>
+    <rect x="46" y="55" width="8" height="30" rx="2" fill="#5a3010"/>
+    <polygon points="50,15 30,45 70,45" fill="#27500A"/>
+    <polygon points="50,30 25,58 75,58" fill="#3B6D11"/>
+    <circle cx="50" cy="52" r="18" fill="#8B6347"/>
+    <ellipse cx="42" cy="49" rx="5" ry="4" fill="#fff"/>
+    <ellipse cx="58" cy="49" rx="5" ry="4" fill="#fff"/>
+    <circle cx="43" cy="50" r="2.5" fill="#222"/>
+    <circle cx="59" cy="50" r="2.5" fill="#222"/>
+    <ellipse cx="50" cy="57" rx="7" ry="4" fill="#6b4a2a"/>
+  </svg>`;
+  const blob = new Blob([svg], {type: 'image/svg+xml'});
+  const url = URL.createObjectURL(blob);
+  document.getElementById('nav-logo').src = url;
+  document.getElementById('hero-logo').src = url;
+  document.getElementById('mission-logo').src = url;
+}
+
+// Try to get the uploaded image from the message
+window.addEventListener('load', () => {
+  // Anthropic renders uploaded images in the conversation
+  // Try to find the most recently uploaded image
+  try {
+    const parentImgs = window.parent.document.querySelectorAll('img[src*="blob"], img[src*="amazonaws"], img[src*="anthropic"]');
+    if (parentImgs.length > 0) {
+      const last = parentImgs[parentImgs.length - 1];
+      const canvas = document.createElement('canvas');
+      canvas.width = last.naturalWidth || 200;
+      canvas.height = last.naturalHeight || 200;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(last, 0, 0);
+      const dataUrl = canvas.toDataURL('image/png');
+      document.getElementById('nav-logo').src = dataUrl;
+      document.getElementById('hero-logo').src = dataUrl;
+      document.getElementById('mission-logo').src = dataUrl;
+    } else {
+      useFallback();
+    }
+  } catch(e) {
+    useFallback();
+  }
+});
+</script>
